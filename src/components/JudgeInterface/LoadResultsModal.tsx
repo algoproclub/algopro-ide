@@ -1,5 +1,10 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Dialog, Transition } from '@headlessui/react';
+import {
+  Dialog,
+  DialogBackdrop,
+  DialogPanel,
+  Transition,
+} from '@headlessui/react';
 import { XMarkIcon } from '@heroicons/react/24/outline';
 import { useEditorContext } from '../../context/EditorContext';
 import { useUserContext } from '../../context/UserContext';
@@ -10,11 +15,13 @@ import { mainEditorValueAtom } from '../../atoms/workspace';
 import { CopyButton } from '../CopyButton';
 
 const TextInput = ({
+  autoFocus,
   text,
   id,
   label,
   onChange,
 }: {
+  autoFocus: boolean;
   text: string;
   id: string;
   label: string;
@@ -30,6 +37,7 @@ const TextInput = ({
       </label>
       <div>
         <input
+          data-autofocus={autoFocus || undefined}
           type="text"
           name={id}
           id={id}
@@ -112,7 +120,7 @@ const LoadResultsModal = ({
             leaveFrom="opacity-100"
             leaveTo="opacity-0"
           >
-            <Dialog.Overlay className="fixed inset-0 bg-black bg-opacity-75 transition-opacity" />
+            <DialogBackdrop className="fixed inset-0 bg-black bg-opacity-75 transition-opacity" />
           </Transition.Child>
           <Transition.Child
             as={Fragment}
@@ -123,7 +131,7 @@ const LoadResultsModal = ({
             leaveFrom="opacity-100 translate-y-0 sm:scale-100"
             leaveTo="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
           >
-            <div className="inline-block theme-surface-raised border theme-border md:rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:max-w-2xl w-full">
+            <DialogPanel className="inline-block theme-surface-raised border theme-border md:rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:max-w-2xl w-full">
               <div className="px-4 sm:px-6 pt-4 pb-2">
                 <Dialog.Title
                   as="h3"
@@ -135,6 +143,7 @@ const LoadResultsModal = ({
               <div className="p-4 sm:p-6 space-y-6">
                 {needUsername && (
                   <TextInput
+                    autoFocus
                     label="Username"
                     text={username ?? ''}
                     id="username"
@@ -142,6 +151,7 @@ const LoadResultsModal = ({
                   />
                 )}
                 <TextInput
+                  autoFocus={!needUsername}
                   label="Submission ID"
                   text={submissionID}
                   id="submissionID"
@@ -183,7 +193,7 @@ const LoadResultsModal = ({
                   <XMarkIcon className="h-6 w-6" aria-hidden="true" />
                 </button>
               </div>
-            </div>
+            </DialogPanel>
           </Transition.Child>
         </div>
       </Dialog>
