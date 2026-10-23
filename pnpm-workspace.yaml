@@ -1,6 +1,7 @@
 overrides:
-  monaco-editor: npm:@codingame/monaco-vscode-editor-api@^37.3.3
+  monaco-editor: npm:@codingame/monaco-vscode-editor-api@^37.6.1
 allowBuilds:
+  '@firebase/util': true
   protobufjs: true
 minimumReleaseAgeExclude:
   - '@algoproclub/*'
