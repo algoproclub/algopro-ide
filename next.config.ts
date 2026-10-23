@@ -4,6 +4,9 @@ import createMDX from '@next/mdx';
 const nextConfig: NextConfig = {
   reactCompiler: true,
   bundlePagesRouterDependencies: true,
+  // Bundled because it require()s the ESM-only jose, which Vercel's Node.js
+  // runtime rejects, see https://github.com/firebase/firebase-admin-node/issues/3181
+  transpilePackages: ['firebase-admin'],
   // The editor is client-only, and vscode-languageclient only exports its
   // browser entry under the `browser` condition, which SSR does not resolve.
   serverExternalPackages: ['monaco-languageclient'],
