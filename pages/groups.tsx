@@ -405,8 +405,7 @@ const PageContent = () => {
   const schools = schoolsResource.data;
   const [listedSchoolID, setSchoolID] = useScopedSelection(
     'group-editor-schools',
-    schools.map(school => school.id),
-    schools[0]?.id ?? null
+    schools.map(school => school.id)
   );
   const routeSchoolID = selectedGroupID?.split('~', 1)[0] ?? null;
   const selectedSchoolID = schools.some(school => school.id === routeSchoolID)
@@ -729,6 +728,7 @@ const PageContent = () => {
           ) : (
             <GroupList
               school={selectedSchool}
+              hasSchools={schools.length > 0}
               groups={filteredGroups}
               searchQuery={groupSearchQuery}
               onSelectGroup={selectGroup}

@@ -27,8 +27,7 @@ import dynamic from 'next/dynamic';
 const ClassNotes = dynamic(() => import('../ClassNotes'), { ssr: false });
 
 export type GroupClassUpdate =
-  | GroupClassData
-  | ((current: GroupClassData) => GroupClassData);
+  GroupClassData | ((current: GroupClassData) => GroupClassData);
 
 const extractTaskUrls = (text: string) => {
   const urls = (
