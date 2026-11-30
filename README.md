@@ -88,7 +88,7 @@ Local development is done through Docker Compose, which sets up a local instance
 For host-side Next.js CLI usage, linting, and build checks, install:
 
 - Node.js 22.0 or later
-- pnpm 12.15.0 (obtained by running `corepack enable pnpm`)
+- [pnpm 12](https://pnpm.io/installation) (it switches to the pinned 12.15.0 automatically inside the projects)
 
 Then install each project’s dependencies on the host:
 

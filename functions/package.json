@@ -10,8 +10,7 @@
     "logs": "firebase functions:log"
   },
   "engines": {
-    "node": "22",
-    "pnpm": "12.15.0"
+    "node": "24"
   },
   "main": "lib/functions/src/index.js",
   "dependencies": {
