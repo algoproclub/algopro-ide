@@ -19,20 +19,19 @@ jobs:
         with:
           ref: matfiz-deployment
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
 
-      - name: Install Vercel CLI
-        run: npm install -g vercel
-
       - name: Pull Vercel environment variables
-        run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_MATFIZ_DEPLOY_TOKEN }}
+        run: pnpm dlx vercel pull --yes --environment=production --token=${{ secrets.VERCEL_MATFIZ_DEPLOY_TOKEN }}
 
       - name: Deploy to Vercel
-        run: vercel deploy --prod --token=${{ secrets.VERCEL_MATFIZ_DEPLOY_TOKEN }}
-
-      - name: Install Firebase CLI
-        run: npm install -g firebase-tools
+        run: pnpm dlx vercel deploy --prod --token=${{ secrets.VERCEL_MATFIZ_DEPLOY_TOKEN }}
 
       - name: Authenticate to Firebase with service account
         env:
@@ -61,4 +60,4 @@ jobs:
           echo "LOGIN_BOT_URL=$LOGIN_BOT_URL" >> functions/.env
           echo "ONBOARDING_SECRET=$ONBOARDING_SECRET" >> functions/.env
 
-          firebase deploy --project "$FIREBASE_PROJECT_ID" --non-interactive
+          pnpm dlx firebase-tools deploy --project "$FIREBASE_PROJECT_ID" --non-interactive
