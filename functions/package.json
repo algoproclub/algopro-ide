@@ -15,7 +15,7 @@
   },
   "main": "lib/functions/src/index.js",
   "dependencies": {
-    "@google-cloud/functions-framework": "^5.0.5",
+    "@google-cloud/functions-framework": "^3.5.1",
     "cheerio": "^1.0.0-rc.12",
     "dotenv": "^16.4.1",
     "firebase-admin": "^13.5.0",
