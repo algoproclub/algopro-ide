@@ -9,6 +9,25 @@ const nextConfig: NextConfig = {
   // pdf-parse (/api/llmDebug) loads the native @napi-rs/canvas binary.
   serverExternalPackages: ['monaco-languageclient', '@napi-rs/canvas'],
   turbopack: {
+    rules: {
+      '*.css': {
+        // Monaco registers these styles itself, including in shadow roots.
+        condition: {
+          path: /node_modules\/(?:@codingame\/monaco-vscode[^/]*|monaco-editor|vscode)\//,
+        },
+        loaders: [
+          {
+            loader: './tools/monaco-css-loader.cjs',
+            options: {
+              modules: false,
+              exportType: 'string',
+              esModule: true,
+            },
+          },
+        ],
+        as: '*.js',
+      },
+    },
     resolveAlias: {
       'react/compiler-runtime': 'react-compiler-runtime',
     },

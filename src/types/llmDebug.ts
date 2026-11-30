@@ -6,8 +6,7 @@ export type LLMDebugResult = {
 };
 
 export type LLMDebugResponse =
-  | ({ ok: true } & LLMDebugResult)
-  | { ok: false; message: string };
+  ({ ok: true } & LLMDebugResult) | { ok: false; message: string };
 
 export type LLMDebugRun = { fileId: string; code: string } & (
   | { status: 'loading' }
