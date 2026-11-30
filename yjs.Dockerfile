@@ -1,8 +1,9 @@
-FROM node:22-trixie-slim
+FROM node:26-trixie-slim
 
 ENV PNPM_HOME=/pnpm
 
-RUN corepack enable pnpm
+COPY --from=ghcr.io/pnpm/pnpm:12 /opt/pnpm /opt/pnpm
+RUN for bin in pnpm pn pnpx pnx; do ln -s "/opt/pnpm/$bin" "/usr/local/bin/$bin"; done
 
 WORKDIR /app/yjs
 
