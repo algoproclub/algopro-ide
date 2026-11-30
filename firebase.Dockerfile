@@ -1,17 +1,18 @@
-FROM node:22-trixie-slim
+FROM node:26-trixie-slim
 
 ENV PNPM_HOME=/pnpm
+ENV PATH="$PNPM_HOME/bin:$PATH"
 
-RUN corepack enable pnpm
+COPY --from=ghcr.io/pnpm/pnpm:12 /opt/pnpm /opt/pnpm
+RUN for bin in pnpm pn pnpx pnx; do ln -s "/opt/pnpm/$bin" "/usr/local/bin/$bin"; done
 
 RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     --mount=type=cache,target=/var/lib/apt/lists,sharing=locked \
-    apt-get update && apt-get install -y --no-install-recommends default-jre-headless
+    apt-get update && apt-get install -y --no-install-recommends openjdk-25-jre-headless
 
 WORKDIR /app
 
-RUN --mount=type=cache,target=/root/.npm \
-    npm install -g firebase-tools
+RUN pnpm add -g firebase-tools
 
 RUN firebase setup:emulators:database && \
     firebase setup:emulators:firestore && \
