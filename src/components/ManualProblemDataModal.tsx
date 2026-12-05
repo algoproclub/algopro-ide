@@ -75,6 +75,7 @@ export default function ManualProblemDataModal({
             )}
           </p>
           <textarea
+            data-autofocus
             className="h-60 min-h-[10rem] w-full rounded-md border border-line bg-input p-3 font-mono text-sm text-content shadow-sm outline-none transition-colors hover:border-line-strong focus-visible:border-line-strong focus-visible:ring-2 focus-visible:ring-focus"
             value={val}
             onKeyDown={handleKeyDown}
