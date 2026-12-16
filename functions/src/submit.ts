@@ -560,6 +560,15 @@ export class NjudgeSubmitter extends Submitter {
     if (!csrf_token) {
       throw new Error('csrf token not found');
     }
+    // njudge requires the form token to match the _csrf cookie. Drop any stored
+    // _csrf value so that it cannot conflict with the current token.
+    const cookie = [
+      ...this.cookie
+        .split(';')
+        .map(part => part.trim())
+        .filter(part => part && !part.startsWith('_csrf=')),
+      `_csrf=${csrf_token}`,
+    ].join('; ');
     const formData = new FormData();
     formData.append('problem', problemID);
     formData.append('submissionCode', sourceCode);
@@ -575,18 +584,19 @@ export class NjudgeSubmitter extends Submitter {
 
     const response = await fetch('https://njudge.hu/problemset/main/submit', {
       headers: {
-        cookie: this.cookie,
+        cookie,
       },
       body: formData,
       method: 'POST',
       redirect: 'manual',
     });
 
-    const id = response.headers
-      .get('location')
-      ?.match(/#submission([0-9]+)$/)?.[1];
+    const location = response.headers.get('location');
+    const id = location?.match(/#submission([0-9]+)$/)?.[1];
     if (!id) {
-      throw new Error('submission failed, id not found');
+      throw new Error(
+        `njudge: submission failed, id not found (status ${response.status}, location: ${location})`
+      );
     }
 
     return {
