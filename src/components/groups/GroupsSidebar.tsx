@@ -1,7 +1,7 @@
 import { Tab } from '@headlessui/react';
 import { PlusIcon } from '@heroicons/react/20/solid';
 import Fuse from 'fuse.js';
-import { type ReactNode, useState } from 'react';
+import { Fragment, type ReactNode, useState } from 'react';
 import type {
   GroupClassData,
   GroupInfo,
@@ -212,6 +212,7 @@ export function SidebarViewTabs({
 }) {
   return (
     <Tab.Group
+      as={Fragment}
       selectedIndex={selectedView === 'members' ? 0 : 1}
       onChange={index => onSelectView(index === 0 ? 'members' : 'classes')}
     >
